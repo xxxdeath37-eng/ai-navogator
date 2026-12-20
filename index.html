@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Искусственный интеллект в образовании: веб-навигатор по нейросетям</title>
+    <style>
+        :root {
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-secondary: #f1f5f9;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-light: #dbeafe;
+            --border: #e2e8f0;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --warning: #d97706;
+            --warning-bg: #fef3c7;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="dark"],
+        body.dark-theme {
+            --bg-main: #0b1120;
+            --bg-card: #1e293b;
+            --bg-secondary: #0f172a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #3b82f6;
+            --primary-hover: #60a5fa;
+            --primary-light: #1e3a8a;
+            --border: #334155;
+            --success: #4ade80;
+            --success-bg: #064e3b;
+            --warning: #fbbf24;
+            --warning-bg: #78350f;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, header, main, section, .page-view, .controls-wrapper, .search-box,
+        .filter-btn, .ai-card, .prompt-card, .prompt-text, .quiz-box, .quiz-option,
+        .quiz-result, .safety-card, .overview-card, .theme-btn, .nav-tab, .mobile-menu,
+        .btn-primary, .btn-secondary, .card-link, .burger-btn, .audience-tag, .vpn-badge,
+        h1, h2, h3, h4, p, span, a, label {
+            transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        header {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+            gap: 10px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--primary);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .burger-btn {
+            display: none;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            font-size: 1.3rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-tab {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .nav-tab:hover {
+            color: var(--primary);
+            background-color: var(--bg-secondary);
+        }
+
+        .nav-tab.active {
+            color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .theme-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 600;
+            white-space: nowrap;
+            font-family: inherit;
+        }
+
+        .theme-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .mobile-menu {
+            display: none;
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 16px;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu .nav-tab {
+            text-align: left;
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 1rem;
+        }
+
+        .page-view {
+            display: none;
+            padding: 36px 0 60px;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        .hero {
+            padding: 40px 0 30px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.7rem, 4vw, 2.8rem);
+            font-weight: 800;
+            line-height: 1.22;
+            max-width: 850px;
+            margin: 0 auto 18px;
+        }
+
+        .hero p {
+            font-size: 1.08rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 28px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 13px 24px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 13px 24px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-top: 36px;
+        }
+
+        .overview-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+        }
+
+        .overview-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .overview-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .overview-card p {
+            font-size: 0.94rem;
+            color: var(--text-muted);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .controls-wrapper {
+            background-color: var(--bg-card);
+            padding: 16px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            margin-bottom: 14px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .search-box:focus {
+            border-color: var(--primary);
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            background-color: var(--bg-secondary);
+            color: var(--text-muted);
+            border: 1px solid transparent;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.88rem;
+            font-family: inherit;
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .ai-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 20px;
+        }
+
+        .ai-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .ai-card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .ai-card.hidden {
+            display: none;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        .vpn-badge {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .vpn-no {
+            background-color: var(--success-bg);
+            color: var(--success);
+        }
+
+        .vpn-yes {
+            background-color: var(--warning-bg);
+            color: var(--warning);
+        }
+
+        .audience-tag {
+            display: inline-block;
+            font-size: 0.82rem;
+            color: var(--primary);
+            background-color: var(--primary-light);
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .card-task {
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 0.96rem;
+        }
+
+        .pros-cons {
+            font-size: 0.9rem;
+            margin-bottom: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .pros-cons p {
+            color: var(--text-muted);
+        }
+
+        .pros-cons strong {
+            color: var(--text-main);
+        }
+
+        .card-link {
+            display: block;
+            text-align: center;
+            background-color: var(--bg-secondary);
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .card-link:hover {
+            background-color: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 32px;
+            color: var(--text-muted);
+            background: var(--bg-card);
+            border-radius: 14px;
+            border: 1px dashed var(--border);
+            margin-top: 16px;
+        }
+
+        .prompts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .prompt-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .prompt-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .prompt-text {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.88rem;
+            color: var(--text-main);
+            margin-bottom: 14px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .copy-btn {
+            background-color: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            align-self: flex-start;
+            font-family: inherit;
+        }
+
+        .copy-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .quiz-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            max-width: 760px;
+            margin: 0 auto;
+            box-shadow: var(--shadow);
+        }
+
+        .quiz-question {
+            margin-bottom: 22px;
+        }
+
+        .quiz-question h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            background-color: var(--bg-main);
+            font-weight: 500;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary);
+        }
+
+        .quiz-option input {
+            accent-color: var(--primary);
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .quiz-result {
+            margin-top: 22px;
+            padding: 18px;
+            border-radius: 12px;
+            background-color: var(--primary-light);
+            border: 1px solid var(--primary);
+            display: none;
+        }
+
+        .quiz-result h4 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .safety-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+        }
+
+        .safety-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .safety-card h3 {
+            font-size: 1.08rem;
+            margin-bottom: 8px;
+        }
+
+        .safety-card p {
+            font-size: 0.94rem;
+            color: var(--text-muted);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #16a34a;
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 999;
+        }
+
+        @media (max-width: 820px) {
+            .nav-links {
+                display: none;
+            }
+            .burger-btn {
+                display: flex;
+            }
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+            .ai-grid, .prompts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-inner">
+            <div class="nav-left">
+                <span class="logo" onclick="openPage('home')">ИИ-Навигатор</span>
+                <button type="button" class="burger-btn" id="burgerBtn" onclick="toggleMobileMenu()" aria-label="Меню">☰</button>
+            </div>
+
+            <nav class="nav-links">
+                <button type="button" class="nav-tab active" data-page="home" onclick="openPage('home')">Главная</button>
+                <button type="button" class="nav-tab" data-page="catalog" onclick="openPage('catalog')">Каталог нейросетей</button>
+                <button type="button" class="nav-tab" data-page="prompts" onclick="openPage('prompts')">База промптов</button>
+                <button type="button" class="nav-tab" data-page="quiz" onclick="openPage('quiz')">Подборщик</button>
+                <button type="button" class="nav-tab" data-page="safety" onclick="openPage('safety')">Правила этики</button>
+            </nav>
+
+            <button type="button" class="theme-btn" id="themeToggle" onclick="toggleTheme()">🌙 Тёмная тема</button>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <button type="button" class="nav-tab active" data-page="home" onclick="openPage('home')">Главная</button>
+            <button type="button" class="nav-tab" data-page="catalog" onclick="openPage('catalog')">Каталог нейросетей</button>
+            <button type="button" class="nav-tab" data-page="prompts" onclick="openPage('prompts')">База промптов</button>
+            <button type="button" class="nav-tab" data-page="quiz" onclick="openPage('quiz')">Подборщик</button>
+            <button type="button" class="nav-tab" data-page="safety" onclick="openPage('safety')">Правила этики</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-view active" id="page-home">
+            <div class="container">
+                <div class="hero">
+                    <h1>Искусственный интеллект в образовании: веб-навигатор по нейросетям</h1>
+                    <p>
+                        Удобный путеводитель по современным ИИ-инструментам для школьников, студентов и преподавателей. 
+                        Помогает быстро находить проверенные нейросети для учёбы, подготовки проектов, создания презентаций и проверки фактов.
+                    </p>
+                    <div class="hero-actions">
+                        <button type="button" class="btn-primary" onclick="openPage('catalog')">Перейти в каталог ИИ</button>
+                        <button type="button" class="btn-secondary" onclick="openPage('quiz')">✨ Подобрать нейросеть</button>
+                    </div>
+                </div>
+
+                <div class="overview-grid">
+                    <div class="overview-card" onclick="openPage('catalog')">
+                        <h3>Каталог нейросетей →</h3>
+                        <p>8 проверенных сервисов для текста, кода, презентаций и точных наук с отметками о VPN.</p>
+                    </div>
+                    <div class="overview-card" onclick="openPage('prompts')">
+                        <h3>База промптов →</h3>
+                        <p>Готовые шаблоны запросов для учёбы и преподавания с копированием в один клик.</p>
+                    </div>
+                    <div class="overview-card" onclick="openPage('quiz')">
+                        <h3>Подборщик ИИ →</h3>
+                        <p>Интерактивный тест из 3 вопросов, который подберёт лучшую нейросеть под вашу задачу.</p>
+                    </div>
+                    <div class="overview-card" onclick="openPage('safety')">
+                        <h3>Правила этики →</h3>
+                        <p>Памятка по проверке фактов, академической честности и защите личных данных.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-view" id="page-catalog">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Каталог нейросетей для образования</h2>
+                    <p>Используйте поиск по задачам или выберите нужную категорию, чтобы найти подходящий инструмент</p>
+                </div>
+
+                <div class="controls-wrapper">
+                    <input type="text" id="searchInput" class="search-box" oninput="filterCatalog()" placeholder="🔍 Поиск по названию или задаче (например: код, презентация, конспект)...">
+                    <div class="filters" id="filterButtons">
+                        <button type="button" class="filter-btn active" data-category="all" onclick="setCategory('all', this)">Все</button>
+                        <button type="button" class="filter-btn" data-category="text" onclick="setCategory('text', this)">Текст и конспекты</button>
+                        <button type="button" class="filter-btn" data-category="code" onclick="setCategory('code', this)">Код и проекты</button>
+                        <button type="button" class="filter-btn" data-category="design" onclick="setCategory('design', this)">Презентации и дизайн</button>
+                        <button type="button" class="filter-btn" data-category="science" onclick="setCategory('science', this)">Точные науки</button>
+                        <button type="button" class="filter-btn" data-category="search" onclick="setCategory('search', this)">Поиск и проверка фактов</button>
+                    </div>
+                </div>
+
+                <div class="ai-grid" id="aiGrid">
+                    <div class="ai-card" data-categories="code science text" data-search="deepseek дипсик код математика физика программирование алгоритмы">
+                        <div>
+                            <div class="card-top">
+                                <h3 class="card-title">DeepSeek</h3>
+                                <span class="vpn-badge vpn-no">✅ Без VPN</span>
+                            </div>
+                            <span class="audience-tag">👤 Ученикам и педагогам</span>
+                            <p class="card-task">Глубокий анализ задач по математике, физике, программированию и написание кода.</p>
+                            <div class="pros-cons">
+                                <p><strong>➕ Плюсы:</strong> Бесплатный доступ, режим рассуждений DeepThink, сильная логика в точных науках.</p>
+                                <p><strong>➖ Минусы:</strong> Иногда перегружены серверы при пиковой нагрузке.</p>
+                            </div>
+                        </div>
+                        <a href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer" class="card-link">Перейти на официальный сайт ↗</a>
+                    </div>
+
+                    <div class="ai-card" data-categories="text science search" data-search="gemini джемини конспекты pdf учебники изображения книги">
+                        <div>
+                            <div class="card-top">
+                                <h3 class="card-title">Gemini</h3>
+                                <span class="vpn-badge vpn-yes">🌐 Нужен VPN</span>
+                            </div>
+                            <span class="audience-tag">👤 Ученикам и педагогам</span>
+                            <p class="card-task">Работа с большими конспектами, PDF-учебниками, изображениями и мультимодальный анализ.</p>
+                            <div class="pros-cons">
+                                <p><strong>➕ Плюсы:</strong> Огромное контекстное окно (понимает целые книги), отличная работа с картинками и графиками.</p>
+                                <p><strong>➖ Минусы:</strong> Требует смены региона/VPN для доступа из РФ.</p>
+                            </div>
+                        </div>
+                        <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="card-link">Перейти на официальный сайт ↗</a>
+                    </div>
+
+                    <div class="ai-card" data-categories="code" data-search="claude code клод код разработка программы сайты отладка информатика проекты">
+                        <div>
+                            <div class="card-top">
+                                <h3 class="card-title">Claude Code</h3>
+                                <span class="vpn-badge vpn-yes">🌐 Нужен VPN</span>
+                            </div>
+                            <span class="audience-tag">👤 Ученикам (IT-проекты) и преподавателям информатики</span>
+                            <p class="card-task">Автономная разработка программ, создание веб-сайтов, отладка и архитектура сложных проектов.</p>
+                            <div class="pros-cons">
+                                <p><strong>➕ Плюсы:</strong> Понимает структуру всего проекта целиком, пишет чистый рабочий код и сам исправляет ошибки.</p>
+                                <p><strong>➖ Минусы:</strong> Консольный интерфейс (требует базовых навыков терминала) и зарубежный аккаунт.</p>
+                            </div>
+                        </div>
+                        <a href="https://docs.anthropic.com/en/docs/claude-code" target="_blank" rel="noopener noreferrer" class="card-link">Перейти на официальный сайт ↗</a>
+                    </div>
+
+                    <div class="ai-card" data-categories="text code science" data-search="chatgpt чатгпт репетитор тесты эссе языки">
+                        <div>
+                            <div class="card-top">
+                                <h3 class="card-title">ChatGPT</h3>
+                                <span class="vpn-badge vpn-yes">🌐 Нужен VPN</span>
+                            </div>
+                            <span class="audience-tag">👤 Ученикам и педагогам</span>
+                            <p class="card-task">Универсальный репетитор: объяснение тем, генерация тестов, помощь с эссе и языками.</p>
+                            <div class="pros-cons">
+                                <p><strong>➕ Плюсы:</strong> Высокое качество ответов, голосовой режим для практики иностранных языков, режим Canvas.</p>
+                                <p><strong>➖ Минусы:</strong> Ограничения бесплатного тарифа и необходимость VPN.</p>
+                            </div>
+                        </div>
+                        <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="card-link">Перейти на официальный сайт ↗</a>
+                    </div>
+
+                    <div class="ai-card" data-categories="search text" data-search="perplexity перплексити поиск источники факты статьи">
+                        <div>
+                            <div class="card-top">
+                                <h3 class="card-title">Perplexity</h3>
+                                <span class="vpn-badge vpn-no">✅ Без VPN</span>
+                            </div>
+                            <span class="audience-tag">👤 Ученикам и педагогам</span>
+                            <p class="card-task">Умный поиск информации в интернете с обязательными ссылками на проверенные источники.</p>
+                            <div class="pros-cons">
+                                <p><strong>➕ Плюсы:</strong> Минимальный риск выдуманных фактов, сразу показывает сайты и статьи, откуда взята информация.</p>
+                                <p><strong>➖ Минусы:</strong> Хуже подходит для творческих задач и художественных текстов.</p>
+                            </div>
+                        </div>
+                        <a href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer" class="card-link">Перейти на официальный сайт ↗</a>
+                    </div>
+
+                    <div class="ai-card" data-categories="design text" data-search="gamma гамма презентации слайды дизайн доклад">
+                        <div>
+                            <div class="card-top">
+                                <h3 class="card-title">Gamma</h3>
+                                <span class="vpn-badge vpn-no">✅ Без VPN</span>
+                            </div>
+                            <span class="audience-tag">👤 Ученикам и педагогам</span>
+                            <p class="card-task">Быстрая генерация структурированных презентаций, карточек и веб-документов по теме.</p>
+                            <div class="pros-cons">
+                                <p><strong>➕ Плюсы:</strong> Создаёт готовый дизайн слайдов за 1 минуту, позволяет редактировать блоки и экспортировать в PDF/PPTX.</p>
+                                <p><strong>➖ Минусы:</strong> Бесплатно даётся ограниченное количество кредитов на генерацию.</p>
+                            </div>
+                        </div>
+                        <a href="https://gamma.app/" target="_blank" rel="noopener noreferrer" class="card-link">Перейти на официальный сайт ↗</a>
+                    </div>
+
+                    <div class="ai-card" data-categories="text search" data-search="yandexgpt яндекс алиса пересказ статьи русский язык">
+                        <div>
+                            <div class="card-top">
+                                <h3 class="card-title">YandexGPT (Алиса)</h3>
+                                <span class="vpn-badge vpn-no">✅ Без VPN</span>
+                            </div>
+                            <span class="audience-tag">👤 Ученикам и педагогам</span>
+                            <p class="card-task">Краткий пересказ статей и видео, генерация идей, работа с русскоязычными текстами.</p>
+                            <div class="pros-cons">
+                                <p><strong>➕ Плюсы:</strong> Отлично знает русский язык и российскую школьную программу, работает без VPN и регистрации.</p>
+                                <p><strong>➖ Минусы:</strong> Уступает специализированным моделям в сложном программировании и высшей математике.</p>
+                            </div>
+                        </div>
+                        <a href="https://alice.yandex.ru/" target="_blank" rel="noopener noreferrer" class="card-link">Перейти на официальный сайт ↗</a>
+                    </div>
+
+                    <div class="ai-card" data-categories="text design" data-search="gigachat гигачат тексты иллюстрации картинки доклады">
+                        <div>
+                            <div class="card-top">
+                                <h3 class="card-title">GigaChat</h3>
+                                <span class="vpn-badge vpn-no">✅ Без VPN</span>
+                            </div>
+                            <span class="audience-tag">👤 Ученикам и педагогам</span>
+                            <p class="card-task">Написание текстов, генерация иллюстраций для докладов и помощь с учебными материалами.</p>
+                            <div class="pros-cons">
+                                <p><strong>➕ Плюсы:</strong> Полностью бесплатный, встроенная генерация картинок (Kandinsky), работает без VPN.</p>
+                                <p><strong>➖ Минусы:</strong> Требует авторизации через Сбер ID.</p>
+                            </div>
+                        </div>
+                        <a href="https://giga.chat/" target="_blank" rel="noopener noreferrer" class="card-link">Перейти на официальный сайт ↗</a>
+                    </div>
+                </div>
+
+                <div class="empty-state" id="emptyState">По вашему запросу ничего не найдено. Попробуйте изменить фильтрацию или очистить поиск.</div>
+            </div>
+        </div>
+
+        <div class="page-view" id="page-prompts">
+            <div class="container">
+                <div class="section-header">
+                    <h2>База готовых промптов для образования</h2>
+                    <p>Скопируйте проверенный шаблон запроса, подставьте свою тему в квадратные скобки и отправьте в нейросеть</p>
+                </div>
+
+                <div class="prompts-grid">
+                    <div class="prompt-card">
+                        <div>
+                            <h3>💡 Объясни сложную тему простыми словами</h3>
+                            <div class="prompt-text" id="prompt-1">Объясни тему «[Название темы, например: Квантовая запутанность]» простыми словами, как для ученика 8 класса. Используй понятные аналогии из повседневной жизни, избегай перегруженных терминов, а в конце задай мне 3 проверочных вопроса, чтобы я убедился, что всё понял правильно.</div>
+                        </div>
+                        <button type="button" class="copy-btn" onclick="copyPrompt('prompt-1')">Скопировать промпт</button>
+                    </div>
+
+                    <div class="prompt-card">
+                        <div>
+                            <h3>📅 Составь пошаговый план изучения темы</h3>
+                            <div class="prompt-text" id="prompt-2">Составь подробный план изучения темы «[Название темы]» на [количество, например: 7] дней. Разбей материал на логические блоки по 30 минут в день: теория, практические задания и повторение. Укажи, на какие ключевые понятия нужно обратить особое внимание.</div>
+                        </div>
+                        <button type="button" class="copy-btn" onclick="copyPrompt('prompt-2')">Скопировать промпт</button>
+                    </div>
+
+                    <div class="prompt-card">
+                        <div>
+                            <h3>🐞 Помоги найти и исправить ошибку в коде</h3>
+                            <div class="prompt-text" id="prompt-3">Я пишу программу на языке [Python / JS / C++]. Вот мой код:
+[Вставьте ваш код]
+
+Он должен делать [опишите задачу], но выдаёт ошибку / работает неправильно. Не просто дай готовый ответ, а объясни, в какой строке ошибка, почему она возникает и как её исправить.</div>
+                        </div>
+                        <button type="button" class="copy-btn" onclick="copyPrompt('prompt-3')">Скопировать промпт</button>
+                    </div>
+
+                    <div class="prompt-card">
+                        <div>
+                            <h3>👩‍🏫 Создай план урока и проверочный тест (для педагога)</h3>
+                            <div class="prompt-text" id="prompt-4">Выступи в роли опытного методиста. Составь структуру урока на 45 минут по предмету «[Предмет]» на тему «[Тема урока]» для [класс] класса. Включи цель урока, этап мотивации, объяснение нового материала и мини-тест из 5 вопросов с вариантами ответов и ключами.</div>
+                        </div>
+                        <button type="button" class="copy-btn" onclick="copyPrompt('prompt-4')">Скопировать промпт</button>
+                    </div>
+
+                    <div class="prompt-card">
+                        <div>
+                            <h3>📑 Сделай выжимку из большого конспекта</h3>
+                            <div class="prompt-text" id="prompt-5">Проанализируй следующий учебный текст и составь из него структурированный конспект: выдели главную мысль, оформи ключевые тезисы маркированным списком, выпиши все важные даты и термины с определениями.
+
+Текст: [Вставьте текст]</div>
+                        </div>
+                        <button type="button" class="copy-btn" onclick="copyPrompt('prompt-5')">Скопировать промпт</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-view" id="page-quiz">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Интерактивный подборщик нейросети</h2>
+                    <p>Ответьте на 3 коротких вопроса, и навигатор порекомендует оптимальный инструмент под вашу задачу</p>
+                </div>
+
+                <div class="quiz-box">
+                    <form id="quizForm" onsubmit="runQuiz(event)">
+                        <div class="quiz-question">
+                            <h3>1. Какая у вас сейчас главная задача?</h3>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="q1" value="code" required> Написать код или собрать IT-проект
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q1" value="science"> Решить задачу по математике/физике
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q1" value="presentation"> Сделать презентацию к уроку/защите
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q1" value="text"> Разобрать большой конспект или текст
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q1" value="facts"> Найти достоверные факты с источниками
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question">
+                            <h3>2. Важна ли работа напрямую без VPN?</h3>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="q2" value="no_vpn" required> Да, нужно чтобы работало сразу
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q2" value="any"> Не важно, доступ есть ко всему
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question">
+                            <h3>3. Кто будет использовать инструмент?</h3>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="q3" value="student" required> Ученик / студент
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q3" value="teacher"> Преподаватель / наставник
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Подобрать лучший инструмент</button>
+                    </form>
+
+                    <div class="quiz-result" id="quizResult">
+                        <h4 id="resultTitle"></h4>
+                        <p id="resultDesc"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-view" id="page-safety">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Правила безопасного и этичного использования ИИ</h2>
+                    <p>Нейросеть — это цифровой ассистент и репетитор, но ответственность за результат всегда несёт человек</p>
+                </div>
+
+                <div class="safety-grid">
+                    <div class="safety-card">
+                        <h3>🔍 Обязательная проверка фактов</h3>
+                        <p>Языковые модели могут «галлюцинировать» — уверенно выдумывать даты, цитаты и несуществующие источники. Всегда перепроверяйте ключевые факты по учебникам и научным статьям.</p>
+                    </div>
+                    <div class="safety-card">
+                        <h3>🎓 Академическая честность</h3>
+                        <p>Не выдавайте сгенерированный текст за собственное исследование. Используйте ИИ для составления плана, поиска идей, объяснения сложных тем и проверки грамматики.</p>
+                    </div>
+                    <div class="safety-card">
+                        <h3>🔒 Защита личных данных</h3>
+                        <p>Никогда не загружайте в публичные чаты нейросетей паспортные данные, номера телефонов, пароли, личные фотографии учеников и конфиденциальные документы.</p>
+                    </div>
+                    <div class="safety-card">
+                        <h3>🧠 Развитие критического мышления</h3>
+                        <p>Задавайте нейросети уточняющие вопросы («Почему так?», «Приведи контраргументы»), чтобы глубоко разобраться в теме, а не просто скопировать готовый ответ.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast" id="toast">✅ Скопировано в буфер обмена!</div>
+
+    <script>
+        var currentCategory = "all";
+
+        function openPage(pageName) {
+            var pages = document.querySelectorAll(".page-view");
+            for (var i = 0; i < pages.length; i++) {
+                pages[i].classList.remove("active");
+            }
+            var target = document.getElementById("page-" + pageName);
+            if (target) {
+                target.classList.add("active");
+            }
+
+            var tabs = document.querySelectorAll(".nav-tab");
+            for (var j = 0; j < tabs.length; j++) {
+                if (tabs[j].getAttribute("data-page") === pageName) {
+                    tabs[j].classList.add("active");
+                } else {
+                    tabs[j].classList.remove("active");
+                }
+            }
+
+            var menu = document.getElementById("mobileMenu");
+            if (menu) {
+                menu.classList.remove("open");
+            }
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMobileMenu() {
+            var menu = document.getElementById("mobileMenu");
+            if (menu) {
+                menu.classList.toggle("open");
+            }
+        }
+
+        function toggleTheme() {
+            var isDark = document.body.classList.toggle("dark-theme");
+            var btn = document.getElementById("themeToggle");
+            if (isDark) {
+                document.documentElement.setAttribute("data-theme", "dark");
+                if (btn) btn.innerHTML = "☀️ Светлая тема";
+            } else {
+                document.documentElement.removeAttribute("data-theme");
+                if (btn) btn.innerHTML = "🌙 Тёмная тема";
+            }
+        }
+
+        function setCategory(cat, btnEl) {
+            currentCategory = cat;
+            var btns = document.querySelectorAll(".filter-btn");
+            for (var i = 0; i < btns.length; i++) {
+                btns[i].classList.remove("active");
+            }
+            if (btnEl) {
+                btnEl.classList.add("active");
+            }
+            filterCatalog();
+        }
+
+        function filterCatalog() {
+            var input = document.getElementById("searchInput");
+            var query = input ? input.value.toLowerCase().trim() : "";
+            var cards = document.querySelectorAll("#aiGrid .ai-card");
+            var visibleCount = 0;
+
+            for (var i = 0; i < cards.length; i++) {
+                var card = cards[i];
+                var cats = card.getAttribute("data-categories") || "";
+                var searchStr = (card.getAttribute("data-search") || "") + " " + card.textContent.toLowerCase();
+
+                var matchCat = (currentCategory === "all") || (cats.indexOf(currentCategory) !== -1);
+                var matchQuery = (query === "") || (searchStr.indexOf(query) !== -1);
+
+                if (matchCat && matchQuery) {
+                    card.classList.remove("hidden");
+                    visibleCount++;
+                } else {
+                    card.classList.add("hidden");
+                }
+            }
+
+            var empty = document.getElementById("emptyState");
+            if (empty) {
+                empty.style.display = (visibleCount === 0) ? "block" : "none";
+            }
+        }
+
+        function copyPrompt(elementId) {
+            var el = document.getElementById(elementId);
+            if (!el) return;
+            var text = el.textContent;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(showToast).catch(function() {
+                    fallbackCopy(text);
+                });
+            } else {
+                fallbackCopy(text);
+            }
+        }
+
+        function fallbackCopy(text) {
+            var textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.focus();
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                showToast();
+            } catch (e) {}
+            document.body.removeChild(textarea);
+        }
+
+        function showToast() {
+            var toast = document.getElementById("toast");
+            if (!toast) return;
+            toast.style.display = "block";
+            setTimeout(function() {
+                toast.style.display = "none";
+            }, 2200);
+        }
+
+        function runQuiz(e) {
+            e.preventDefault();
+            var q1El = document.querySelector('input[name="q1"]:checked');
+            var q2El = document.querySelector('input[name="q2"]:checked');
+            var q3El = document.querySelector('input[name="q3"]:checked');
+            if (!q1El || !q2El || !q3El) return;
+
+            var q1 = q1El.value;
+            var q2 = q2El.value;
+            var q3 = q3El.value;
+
+            var recommendation = "";
+            var reason = "";
+
+            if (q1 === "code") {
+                if (q2 === "no_vpn") {
+                    recommendation = "DeepSeek";
+                    reason = "Он работает без VPN, отлично разбирается в алгоритмах, помогает писать код и находить ошибки в школьных и студенческих IT-проектах.";
+                } else {
+                    recommendation = "Claude Code (или DeepSeek)";
+                    reason = "Claude Code — лучший инструмент для полноценной разработки проектов и работы с файлами кода, а DeepSeek станет отличной бесплатной поддержкой для алгоритмов.";
+                }
+            } else if (q1 === "science") {
+                recommendation = "DeepSeek (с режимом DeepThink)";
+                reason = "Модель пошагово рассуждает над математическими и физическими задачами, показывая ход решения и формулы, а также работает без VPN.";
+            } else if (q1 === "presentation") {
+                recommendation = "Gamma";
+                reason = "Специализированный сервис, который за минуту превратит ваш план или текст доклада в готовую визуальную презентацию со слайдами.";
+            } else if (q1 === "text") {
+                if (q2 === "no_vpn") {
+                    recommendation = "YandexGPT или GigaChat";
+                    reason = "Обе нейросети работают напрямую без VPN, прекрасно понимают русский язык и помогут быстро сделать выжимку из параграфа или составить конспект.";
+                } else {
+                    recommendation = "Gemini";
+                    reason = "Благодаря огромному контекстному окну Gemini способен проанализировать сразу целый учебник, длинный PDF-файл или несколько конспектов за один запрос.";
+                }
+            } else if (q1 === "facts") {
+                recommendation = "Perplexity";
+                reason = "Это поисковая нейросеть, которая отвечает на учебные вопросы с прямыми ссылками на научные статьи и сайты, защищая от выдуманных фактов.";
+            }
+
+            if (q3 === "teacher") {
+                reason += " Как преподавателю, вам также пригодится раздел с готовыми промптами — там есть шаблон для генерации плана урока и тестов.";
+            }
+
+            var resBox = document.getElementById("quizResult");
+            document.getElementById("resultTitle").textContent = "Рекомендуемый инструмент: " + recommendation;
+            document.getElementById("resultDesc").textContent = reason;
+            resBox.style.display = "block";
+        }
+    </script>
+</body>
+</html>
